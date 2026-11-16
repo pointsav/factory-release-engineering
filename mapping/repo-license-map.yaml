@@ -243,7 +243,7 @@ monorepo_directories:
   "os-privategit/":      Apache-2.0     # was FSL-1.1-ALv2 (corrected 2026-07-07); FSL retired 2026-09-25, zero AGPL-tier deps, pending project-software execution
   "os-totebox/":         Apache-2.0     # was FSL-1.1-ALv2 (corrected 2026-07-07); FSL retired + unblocked 2026-09-25, pending project-totebox execution
   "os-workplace/":       Apache-2.0     # was AGPL-3.0-or-later; whole os-workplace/app-workplace-* family moves 2026-09-25, pending project-workplace execution
-  "os-infrastructure/":  AGPL-3.0-or-later   # was FSL-1.1-ALv2; FSL retired 2026-09-25, resolves to AGPL (explicitly named staying-AGPL), pending project-infrastructure execution
+  "os-infrastructure/":  Apache-2.0   # was AGPL-3.0-or-later; two-licence rule 2026-10-25 (operator): Apache-2.0 or PointSav-ARR only. was FSL-1.1-ALv2; FSL retired 2026-09-25, resolves to AGPL (explicitly named staying-AGPL), pending project-infrastructure execution
   # os-interface/ and os-orchestration/ removed 2026-09-01 — extracted to
   # pointsav/pointsav-orchestration-private (private repo) after ~3 months of public
   # exposure of the real license-enforcement source; see LICENSE-MATRIX.md §4.1b.
@@ -251,7 +251,7 @@ monorepo_directories:
   # audit clean; reconfirmed correct 2026-09-25 against an independent unaudited later
   # conclusion that had argued AGPL. See LICENSE-MATRIX.md §4.1c, §4.7.
   "os-mediakit/":        Apache-2.0
-  "os-network-admin/":   AGPL-3.0-or-later   # was FSL-1.1-ALv2; FSL retired 2026-09-25, resolves to AGPL (same reasoning as os-infrastructure), pending project-infrastructure execution
+  "os-network-admin/":   Apache-2.0   # was AGPL-3.0-or-later; two-licence rule 2026-10-25 (operator): Apache-2.0 or PointSav-ARR only. was FSL-1.1-ALv2; FSL retired 2026-09-25, resolves to AGPL (same reasoning as os-infrastructure), pending project-infrastructure execution
 
   # ---- Exact overrides of prefix patterns (longest-prefix match: exact wins) ----
   # Added 2026-07-07 — see BRIEF-software-licensing-structure.md (Command-scope) for full reasoning.
@@ -263,7 +263,7 @@ monorepo_directories:
   # from the moonshot-* Apache move, stays AGPL-3.0-or-later pending legal review of its GPL-2.0
   # ABI-coupling to vendor-sel4-kernel (seL4 Protection Domain, syscall-level integration, not
   # caught by a Cargo path-dependency check). See LICENSE-MATRIX.md §4.2a for full reasoning.
-  "moonshot-sel4-vmm/":      AGPL-3.0-or-later
+  "moonshot-sel4-vmm/":      Apache-2.0   # was AGPL-3.0-or-later; two-licence rule 2026-10-25 (operator): Apache-2.0 or PointSav-ARR only. pending legal review of its GPL-2.0 coupling to vendor-sel4-kernel
 
   # ---- New exact overrides, 2026-09-25 linkage-surface boundary rule ----
   # See LICENSE-MATRIX.md §4.2a (continued), §4.7. RATIFIED, PENDING each
@@ -287,15 +287,36 @@ monorepo_directories:
   "service-slm/crates/slm-doorman/":         Apache-2.0
   "service-slm/crates/slm-doorman-server/":  Apache-2.0
   "service-slm/crates/slm-mcp-server/":      Apache-2.0
+  # ---- Added 2026-10-18 (operator decisions 2026-10-14 Q86 / audit row 69; project-email request) ----
+  # RATIFIED, PENDING each owning archive's own Cargo.toml/SPDX execution. Recorded exceptions to the
+  # service-/system- AGPL defaults. "system-protocol-" is a prefix entry so every adapter crate
+  # (-core, -pointsav, -smtp, -imap, -pop3, -dav, -jmap, -exchange, -matrix) is covered.
+  "system-protocol-":          Apache-2.0   # was AGPL (system-* default); protocol adapters and the first-party wire
+  "system-envelope/":          Apache-2.0   # was AGPL (system-* default); rename of the envelope crate
+  "service-calendar/":         Apache-2.0   # was AGPL (service-* default); email-family server, hosted by project-email
   "tool-typeset/":              Apache-2.0   # was AGPL (tool-* default); reverses the 2026-07-07 round-11 decision
   "tool-wiki-core/":             Apache-2.0   # was AGPL (tool-* default); same reversal as tool-typeset/
+  # Added 2026-10-20 (project-workbench request; operator ruling 2026-10-18/20). Pending Cargo.toml/SPDX execution.
+  "service-schedule/":           Apache-2.0   # was AGPL (service-* default); CPM scheduling engine code destined for tool-precedent-schedule
+  "tool-proforma-core/":         Apache-2.0   # was AGPL (tool-* default); Cargo.toml already Apache-2.0, five source files still carry FSL-1.1-ALv2 headers (FSL retired 2026-09-25)
+  # Added 2026-10-25 (operator ruling: everything app-/os-orchestration is proprietary). Pending Cargo.toml flip after project-dogfood third-party/contributor check; Alpine.js 3.17.4 (MIT) is vendored and keeps its notice.
+  "ui-kit/":                     PointSav-ARR   # was AGPL (Cargo.toml) / unmapped; UI chrome linked into app-orchestration-* crates; dogfood 2026-10-03: product-internal, proprietary
+  # Added 2026-10-18: ratified Apache-2.0 exceptions (project-dogfood rows 68/Q82-Q97), missing from this map until now.
+  "tool-custody-core/":          Apache-2.0   # was AGPL (tool-* default); ratified exception, generic custody kit (project-custody)
+  "tool-precedent-":             Apache-2.0   # was AGPL (tool-* default); ratified exception, platform-shaped engines (project-precedent; covers -core, -drawings, -email, ...)
+  # Added 2026-10-21 (project-email request; operator approval 2026-10-21). Pending Cargo.toml/SPDX execution. Source built under project-email until ruled otherwise.
+  "system-timezone/":            Apache-2.0   # was AGPL (system-* default); pinned IANA tz + CLDR windowsZones reference data
+  "system-unicode/":             Apache-2.0   # was AGPL (system-* default); pinned case-folding and normalisation tables
+  "system-public-suffix/":       Apache-2.0   # was AGPL (system-* default); pinned public-suffix list
+  "system-phone/":               Apache-2.0   # was AGPL (system-* default); pinned phone-number metadata
+  "system-jobs/":                Apache-2.0   # was AGPL (system-* default); scheduler library plus thin daemon; units need automation-registry entries first
   # console-core/ moved 2026-09-25 -- see its own entry below (kept at its original
   # place in the file rather than duplicated here, to avoid a duplicate-YAML-key defect).
 
   # ---- Platform-wide prefix patterns (all AGPL except moonshot-*, see above) ----
-  "service-":            AGPL-3.0-or-later
-  "system-":             AGPL-3.0-or-later
-  "tool-":               AGPL-3.0-or-later
+  "service-":            Apache-2.0   # was AGPL-3.0-or-later; two-licence rule 2026-10-25 (operator): Apache-2.0 or PointSav-ARR only.
+  "system-":             Apache-2.0   # was AGPL-3.0-or-later; two-licence rule 2026-10-25 (operator): Apache-2.0 or PointSav-ARR only.
+  "tool-":               Apache-2.0   # was AGPL-3.0-or-later; two-licence rule 2026-10-25 (operator): Apache-2.0 or PointSav-ARR only.
   "moonshot-":           Apache-2.0   # was AGPL-3.0-or-later; relicensed 2026-09-01, moonshot-sel4-vmm/ excluded above
 
   # ---- app-* inheritance rule ----
@@ -309,19 +330,23 @@ monorepo_directories:
   "app-totebox-":        Apache-2.0   # was FSL-1.1-ALv2 (corrected 2026-08-02); FSL retired+unblocked 2026-09-25, moves with os-totebox, pending project-totebox execution
   "app-workplace-":      Apache-2.0   # was AGPL; whole os-workplace/app-workplace-* family moves 2026-09-25, pending project-workplace execution
   "app-mediakit-":       Apache-2.0   # was FSL-1.1-ALv2; relicensed 2026-09-01, inherits os-mediakit's move
-  "app-network-":        AGPL-3.0-or-later   # was FSL-1.1-ALv2; FSL retired 2026-09-25, resolves to AGPL, pending project-infrastructure execution
+  "app-network-":        Apache-2.0   # was AGPL-3.0-or-later; two-licence rule 2026-10-25 (operator): Apache-2.0 or PointSav-ARR only. was FSL-1.1-ALv2; FSL retired 2026-09-25, resolves to AGPL, pending project-infrastructure execution
   # app-orchestration-* removed 2026-09-01 — see os-interface/os-orchestration note above.
+  # 2026-10-20 (dogfood audit row 66, operator Q82=A, 2026-10-14): the browser apps in the private
+  # pointsav-orchestration-private repo are PointSav-ARR (proprietary). Prefix entry only; the family is
+  # not in this public monorepo, so no directory is named here.
+  "app-orchestration-":  PointSav-ARR
 
   # ---- Workspace infrastructure (AGPL) ----
-  "xtask/":              AGPL-3.0-or-later
-  "pointsav-pty-bridge/": AGPL-3.0-or-later
+  "xtask/":              Apache-2.0   # was AGPL-3.0-or-later; two-licence rule 2026-10-25 (operator): Apache-2.0 or PointSav-ARR only.
+  "pointsav-pty-bridge/": Apache-2.0   # was AGPL-3.0-or-later; two-licence rule 2026-10-25 (operator): Apache-2.0 or PointSav-ARR only.
 
   # ---- Additional tracked directories ----
   # Added 2026-05-24 — previously unmatched (defects per §4.4); resolved in audit.
-  "foundry-nodeclass/":  AGPL-3.0-or-later   # workspace node classification library
-  "scripts/":            AGPL-3.0-or-later   # build and automation scripts
-  "slm/":                AGPL-3.0-or-later   # language model module configuration
-  "docs/":               AGPL-3.0-or-later   # internal technical documentation
+  "foundry-nodeclass/":  Apache-2.0   # was AGPL-3.0-or-later; two-licence rule 2026-10-25 (operator): Apache-2.0 or PointSav-ARR only. workspace node classification library
+  "scripts/":            Apache-2.0   # was AGPL-3.0-or-later; two-licence rule 2026-10-25 (operator): Apache-2.0 or PointSav-ARR only. build and automation scripts
+  "slm/":                Apache-2.0   # was AGPL-3.0-or-later; two-licence rule 2026-10-25 (operator): Apache-2.0 or PointSav-ARR only. language model module configuration
+  "docs/":               Apache-2.0   # was AGPL-3.0-or-later; two-licence rule 2026-10-25 (operator): Apache-2.0 or PointSav-ARR only. internal technical documentation
   "templates/":          Apache-2.0          # was FSL-1.1-ALv2; FSL retired 2026-09-25, matches app-mediakit-* (its own surface), pending project-editorial/project-software execution
   "vendor-virtio/":      upstream             # virtio stubs; README states upstream SPDX
   "vendor-wireguard/":   upstream             # WireGuard tooling; README states upstream SPDX

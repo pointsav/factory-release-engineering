@@ -210,6 +210,8 @@ incident record. `app-orchestration-bim`/`app-orchestration-graph` were also rem
 `pointsav-monorepo`'s root `Cargo.toml` workspace members as part of this change (they were
 the only two of the 9 registered there — the rest are self-contained nested workspaces).
 
+Note (2026-10-20): the `app-orchestration-*` family, including the browser apps added since, is PointSav-ARR (proprietary), recorded by a prefix entry in `mapping/repo-license-map.yaml`; operator decision Q82=A, 2026-10-14, project-dogfood audit row 66. The code lives only in the private repo.
+
 ### 4.1c Apache-2.0 convergence attempt (2026-09-01) — partial, real blockers found
 
 `BRIEF-pointsav-licensing-architecture.md` (project-editorial) proposed converging
@@ -253,6 +255,8 @@ full ~2,650-file count wasn't independently re-audited this pass, so treat "is t
 still accurate at all" as an open question, not resolved either way.
 
 ### 4.2 Platform-wide prefix categories (all AGPL-3.0-or-later)
+
+> **Superseded 2026-10-25 by §4.8:** the prefix defaults below are now Apache-2.0.
 
 Any directory beginning with one of these prefixes inherits
 AGPL-3.0-or-later automatically.
@@ -302,6 +306,19 @@ archive's own Cargo.toml/SPDX execution — not yet applied to source.**
 | `service-slm/crates/slm-doorman/`, `service-slm/crates/slm-doorman-server/`, `service-slm/crates/slm-mcp-server/` | `service-*` (AGPL-3.0-or-later) | **Apache-2.0** | `service-slm`'s Doorman-side crates — part of `os-totebox`'s bundled daemon set (`slm-doorman-server`/`-mcp-server` explicitly named). Sub-crate-level override: `service-slm/router/`, `service-slm/crates/slm-core/`, and `service-slm/crates/adapter-hub/` are **not** named in the ratification and stay under the `service-` AGPL default — do not assume the whole `service-slm/` family moved. **Schema note:** `mapping/repo-license-map.yaml`'s matching rule (`propagate-licenses.sh`/`add-spdx-headers.sh`) does plain longest-string-prefix matching against a file's full relative path, so a nested key like `service-slm/crates/slm-doorman/` works correctly and takes precedence over the shorter `service-` prefix — confirmed by reading the matching function directly, not assumed. |
 | `tool-typeset/` | `tool-*` (AGPL-3.0-or-later) | **Apache-2.0** | Named explicitly (§4.7 item 4) — **reverses the 2026-07-07 round-11 decision** that put it under the uniform `tool-*` AGPL default. |
 | `tool-wiki-core/` | `tool-*` (AGPL-3.0-or-later) | **Apache-2.0** | Same reversal as `tool-typeset/`. |
+| `system-protocol-*` | `system-*` (AGPL-3.0-or-later) | **Apache-2.0** | Protocol adapters and the first-party wire (`system-protocol-pointsav`, `-core`, `-smtp`, `-imap`, `-pop3`, `-dav`, `-jmap`, `-exchange`, `-matrix`). Recorded exception to the `system-` default, operator decision Q86 / audit row 69, 2026-10-14. Prefix not yet ratified in `nomenclature-taxonomy.md`. Pending Cargo.toml/SPDX execution by the hosting archive (project-email). |
+| `system-envelope/` | `system-*` (AGPL-3.0-or-later) | **Apache-2.0** | Rename of the `envelope` crate; same decision. |
+| `system-timezone/` | `system-*` (AGPL-3.0-or-later) | **Apache-2.0** | Pinned IANA tz database and CLDR windowsZones mapping. Recorded exception, project-email request, operator approval 2026-10-21. Pending Cargo.toml/SPDX execution. |
+| `system-unicode/` | `system-*` (AGPL-3.0-or-later) | **Apache-2.0** | Pinned case-folding and normalisation tables. Recorded exception, project-email request, operator approval 2026-10-21. Pending Cargo.toml/SPDX execution. |
+| `system-public-suffix/` | `system-*` (AGPL-3.0-or-later) | **Apache-2.0** | Pinned public-suffix list. Recorded exception, project-email request, operator approval 2026-10-21. Pending Cargo.toml/SPDX execution. |
+| `system-phone/` | `system-*` (AGPL-3.0-or-later) | **Apache-2.0** | Pinned phone-number metadata. Recorded exception, project-email request, operator approval 2026-10-21. Pending Cargo.toml/SPDX execution. |
+| `system-jobs/` | `system-*` (AGPL-3.0-or-later) | **Apache-2.0** | Scheduler library and thin daemon. Recorded exception, project-email request, operator approval 2026-10-21. Pending Cargo.toml/SPDX execution. |
+| `service-calendar/` | `service-*` (AGPL-3.0-or-later) | **Apache-2.0** | Email-family server, hosted by project-email; same linkage-surface rule as `service-email/`. |
+| `tool-custody-core/` | `tool-*` (AGPL-3.0-or-later) | **Apache-2.0** | Ratified exception (project-dogfood, 2026-10-14), generic custody kit owned by project-custody; missing from this table until 2026-10-18. |
+| `tool-precedent-*` | `tool-*` (AGPL-3.0-or-later) | **Apache-2.0** | Ratified exception, platform-shaped engines owned by project-precedent (`tool-precedent-core`, `-drawings`, `-email`, further domains); missing from this table until 2026-10-18. |
+| `service-schedule/` | `service-*` (AGPL-3.0-or-later) | **Apache-2.0** | CPM scheduling engine code destined for `tool-precedent-schedule`; operator ruling via project-workbench request, 2026-10-20. Pending Cargo.toml/SPDX execution. |
+| `tool-proforma-core/` | `tool-*` (AGPL-3.0-or-later) | **Apache-2.0** | `Cargo.toml` already Apache-2.0; five source files still carry FSL-1.1-ALv2 headers (FSL retired 2026-09-25). Pending header execution by the owning archive. |
+| `ui-kit/` | unmapped (Cargo.toml AGPL-3.0-or-later) | **PointSav-ARR** | UI chrome linked into `app-orchestration-*` crates; product-internal per project-dogfood 2026-10-03; operator ruling 2026-10-25. Vendored Alpine.js 3.17.4 (MIT) keeps its notice. Cargo.toml flip waits for project-dogfood's third-party and contributor check. |
 | `console-core/` | (currently classified `AGPL-3.0-or-later`, §4.1c/§4.6, inherits `os-console`'s tier) | **Apache-2.0** | Explicitly named in §4.7 item 4's Apache-move list; moves with `os-console` once that relicense executes (§4.1c) rather than staying pinned to `os-console`'s pre-relicense tier. |
 
 **Note on `tool-wallet/`'s continued AGPL status:** unaffected by this pass — the §4.2 table
@@ -507,6 +524,17 @@ files under `crates/` carry `SPDX-License-Identifier: Apache-2.0 OR MIT`
 while every `Cargo.toml` there currently declares `AGPL-3.0-or-later` —
 which one actually controls is an open legal question, not resolved by this
 pass — owner: project-totebox, needs a legal read.
+
+### 4.8 Two-licence rule (operator ruling, 2026-10-25)
+
+PointSav-authored source carries one of two licences: **Apache-2.0** for everything open, linked or shipped, and **PointSav-ARR** for `os-orchestration` and `app-orchestration-*` (and `ui-kit`, which is linked into them). AGPL-3.0-or-later and FSL-1.1-ALv2 are retired as a direction. Recorded on project-dogfood's report of the ruling (message of 2026-10-25) and the operator's decision to apply it in the map the same day.
+
+Map changes made: the `service-`, `system-` and `tool-` prefix defaults, `os-infrastructure/`, `os-network-admin/`, `app-network-`, `moonshot-sel4-vmm/`, and the workspace entries `xtask/`, `pointsav-pty-bridge/`, `foundry-nodeclass/`, `scripts/`, `slm/` and `docs/` move from AGPL-3.0-or-later to Apache-2.0. Rows above that still say AGPL-3.0-or-later for these entries are superseded by this section and `mapping/repo-license-map.yaml`, which controls.
+
+Cautions recorded with the change:
+- This is the declared PointSav licence. It does not remove third-party code under other licences; dependency and contributor checks (project-dogfood) still apply per crate.
+- `moonshot-sel4-vmm/` remains subject to a pending legal review of its GPL-2.0 coupling to `vendor-sel4-kernel`.
+- Cargo.toml `license` fields and source headers are changed by each owning archive, not here. Until then headers lag the map. Earlier public releases keep the licence they shipped with.
 
 ## 5. Propagation artifacts per license
 
