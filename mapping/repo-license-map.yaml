@@ -299,8 +299,8 @@ monorepo_directories:
   # Added 2026-10-20 (project-workbench request; operator ruling 2026-10-18/20). Pending Cargo.toml/SPDX execution.
   "service-schedule/":           Apache-2.0   # was AGPL (service-* default); CPM scheduling engine code destined for tool-precedent-schedule
   "tool-proforma-core/":         Apache-2.0   # was AGPL (tool-* default); Cargo.toml already Apache-2.0, five source files still carry FSL-1.1-ALv2 headers (FSL retired 2026-09-25)
-  # Added 2026-10-25 (operator ruling: everything app-/os-orchestration is proprietary). Pending Cargo.toml flip after project-dogfood third-party/contributor check; Alpine.js 3.17.4 (MIT) is vendored and keeps its notice.
-  "ui-kit/":                     PointSav-ARR   # was AGPL (Cargo.toml) / unmapped; UI chrome linked into app-orchestration-* crates; dogfood 2026-10-03: product-internal, proprietary
+  # Added 2026-10-25 (operator ruling: everything app-/os-orchestration is proprietary); ui-kit CORRECTED 2026-11-19 (operator): Apache-2.0, because three Apache-2.0 apps (app-privategit-*) link it. Pending Cargo.toml flip after project-dogfood third-party/contributor check; Alpine.js 3.17.4 (MIT) is vendored and keeps its notice.
+  "ui-kit/":                     Apache-2.0   # was AGPL (Cargo.toml) / unmapped; shared UI library shipped inside the apps; operator 2026-11-19 supersedes the 2026-10-25 PointSav-ARR line
   # Added 2026-10-18: ratified Apache-2.0 exceptions (project-dogfood rows 68/Q82-Q97), missing from this map until now.
   "tool-custody-core/":          Apache-2.0   # was AGPL (tool-* default); ratified exception, generic custody kit (project-custody)
   "tool-precedent-":             Apache-2.0   # was AGPL (tool-* default); ratified exception, platform-shaped engines (project-precedent; covers -core, -drawings, -email, ...)

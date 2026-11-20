@@ -318,7 +318,7 @@ archive's own Cargo.toml/SPDX execution — not yet applied to source.**
 | `tool-precedent-*` | `tool-*` (AGPL-3.0-or-later) | **Apache-2.0** | Ratified exception, platform-shaped engines owned by project-precedent (`tool-precedent-core`, `-drawings`, `-email`, further domains); missing from this table until 2026-10-18. |
 | `service-schedule/` | `service-*` (AGPL-3.0-or-later) | **Apache-2.0** | CPM scheduling engine code destined for `tool-precedent-schedule`; operator ruling via project-workbench request, 2026-10-20. Pending Cargo.toml/SPDX execution. |
 | `tool-proforma-core/` | `tool-*` (AGPL-3.0-or-later) | **Apache-2.0** | `Cargo.toml` already Apache-2.0; five source files still carry FSL-1.1-ALv2 headers (FSL retired 2026-09-25). Pending header execution by the owning archive. |
-| `ui-kit/` | unmapped (Cargo.toml AGPL-3.0-or-later) | **PointSav-ARR** | UI chrome linked into `app-orchestration-*` crates; product-internal per project-dogfood 2026-10-03; operator ruling 2026-10-25. Vendored Alpine.js 3.17.4 (MIT) keeps its notice. Cargo.toml flip waits for project-dogfood's third-party and contributor check. |
+| `ui-kit/` | unmapped (Cargo.toml AGPL-3.0-or-later) | **Apache-2.0** | Shared UI library linked into the `app-orchestration-*` crates and into three Apache-2.0 apps (`app-privategit-bookkeeping`, `-demo-gateway`, `-construction`); operator ruling 2026-11-19 supersedes the 2026-10-25 PointSav-ARR line. Vendored Alpine.js 3.17.4 (MIT) keeps its notice. Cargo.toml flip waits for project-dogfood's third-party and contributor check. |
 | `console-core/` | (currently classified `AGPL-3.0-or-later`, §4.1c/§4.6, inherits `os-console`'s tier) | **Apache-2.0** | Explicitly named in §4.7 item 4's Apache-move list; moves with `os-console` once that relicense executes (§4.1c) rather than staying pinned to `os-console`'s pre-relicense tier. |
 
 **Note on `tool-wallet/`'s continued AGPL status:** unaffected by this pass — the §4.2 table
@@ -527,7 +527,7 @@ pass — owner: project-totebox, needs a legal read.
 
 ### 4.8 Two-licence rule (operator ruling, 2026-10-25)
 
-PointSav-authored source carries one of two licences: **Apache-2.0** for everything open, linked or shipped, and **PointSav-ARR** for `os-orchestration` and `app-orchestration-*` (and `ui-kit`, which is linked into them). AGPL-3.0-or-later and FSL-1.1-ALv2 are retired as a direction. Recorded on project-dogfood's report of the ruling (message of 2026-10-25) and the operator's decision to apply it in the map the same day.
+PointSav-authored source carries one of two licences: **Apache-2.0** for everything open, linked or shipped, and **PointSav-ARR** for `os-orchestration` and `app-orchestration-*` only. `ui-kit` is Apache-2.0 (operator ruling 2026-11-19; it is also linked by three Apache-2.0 apps). AGPL-3.0-or-later and FSL-1.1-ALv2 are retired as a direction. Recorded on project-dogfood's report of the ruling (message of 2026-10-25) and the operator's decision to apply it in the map the same day.
 
 Map changes made: the `service-`, `system-` and `tool-` prefix defaults, `os-infrastructure/`, `os-network-admin/`, `app-network-`, `moonshot-sel4-vmm/`, and the workspace entries `xtask/`, `pointsav-pty-bridge/`, `foundry-nodeclass/`, `scripts/`, `slm/` and `docs/` move from AGPL-3.0-or-later to Apache-2.0. Rows above that still say AGPL-3.0-or-later for these entries are superseded by this section and `mapping/repo-license-map.yaml`, which controls.
 
